@@ -1,0 +1,25 @@
+[package]
+name = "recall-jni"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "recall_jni"
+crate-type = ["cdylib"]
+
+[dependencies]
+# The desktop app's core, checked out next to this repository.
+recall-core = { path = "../../recall/crates/recall-core" }
+# Android has no system SQLite for native code: build it in.
+rusqlite = { version = "0.43", features = ["bundled"] }
+anyhow = "1"
+chrono = "0.4"
+jni = "0.21"
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+opt-level = 3
